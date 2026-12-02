@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Note d'architecture — Copilote du conseiller</title>
+<style>
+  @page { size: A4; margin: 10mm 11mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.4pt; line-height: 1.32; color: #1b1f24; margin: 0; }
+  h1 { font-size: 13pt; margin: 0 0 1mm; color: #0b3a66; }
+  .sous-titre { font-size: 8pt; color: #555; margin: 0 0 2.5mm; }
+  h2 { font-size: 9.6pt; margin: 2.6mm 0 1.2mm; color: #0b3a66; border-bottom: 0.8pt solid #0b3a66; padding-bottom: 0.4mm; }
+  p { margin: 0 0 1.2mm; }
+  ul { margin: 0 0 1.2mm; padding-left: 4mm; }
+  li { margin: 0 0 0.5mm; }
+  table { width: 100%; border-collapse: collapse; margin: 0.8mm 0 1.2mm; }
+  th, td { border: 0.5pt solid #b9c3cd; padding: 0.7mm 1.3mm; vertical-align: top; text-align: left; }
+  th { background: #e8eef4; font-weight: 600; }
+  td.n { text-align: right; white-space: nowrap; }
+  tr.total td { font-weight: 700; background: #f3f6f9; }
+  .chaine { display: flex; align-items: stretch; gap: 0; margin: 1mm 0 1.6mm; }
+  .bloc { flex: 1; border: 0.7pt solid #0b3a66; border-radius: 1.2mm; padding: 0.8mm 1mm; font-size: 7.2pt; text-align: center; background: #f3f6f9; }
+  .bloc b { display: block; font-size: 7.6pt; color: #0b3a66; }
+  .fleche { align-self: center; padding: 0 0.7mm; color: #0b3a66; font-weight: 700; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4mm; }
+  .pied { margin-top: 2mm; font-size: 7pt; color: #666; border-top: 0.5pt solid #ccc; padding-top: 1mm; }
+  em { font-style: normal; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<h1>Note d'architecture — Copilote du conseiller pendant l'appel</h1>
+<p class="sous-titre">Évolution de l'assistant de la partie A (contrat « Atlas Santé Essentielle ») · la parole du client est transcrite en direct, une suggestion sourcée s'affiche à l'écran du conseiller, qui reste seul à parler au client et seul responsable du conseil.</p>
+
+<h2>1. Chaîne technique, de l'audio à l'écran, et budget de latence</h2>
+<div class="chaine">
+  <div class="bloc"><b>Téléphonie</b>2 canaux séparés : client / conseiller</div><div class="fleche">→</div>
+  <div class="bloc"><b>Transcription</b>ASR en continu (type Whisper), hébergé en interne</div><div class="fleche">→</div>
+  <div class="bloc"><b>Déclenchement</b>fin de tour du client + question sur une garantie</div><div class="fleche">→</div>
+  <div class="bloc"><b>Contexte</b>date des soins (code) + contrat du client lu dans le SI</div><div class="fleche">→</div>
+  <div class="bloc"><b>Moteur partie A</b>recherche Chroma, LLM, garde-fous</div><div class="fleche">→</div>
+  <div class="bloc"><b>Écran conseiller</b>poussée WebSocket, en 2 temps</div>
+</div>
+<div class="deux">
+<div>
+<ul>
+  <li><em>Seul le canal client déclenche</em> une suggestion ; le canal conseiller sert de contexte (ce qu'il a déjà dit).</li>
+  <li><em>Pas une suggestion par phrase</em> : on déclenche à la fin du tour de parole du client, si l'énoncé est une question sur le contrat (petit classifieur).</li>
+  <li><em>Le contrat du client vient du SI</em> (version des CG, avenants, date d'effet) : la carence et le texte en vigueur sont calculés par le code, comme les dates en partie A, au lieu d'être déduits de la conversation.</li>
+  <li><em>Affichage en deux temps</em> : les articles pertinents d'abord, la réponse rédigée ensuite.</li>
+</ul>
+</div>
+<div>
+<table>
+  <tr><th>Étape (après la fin de la phrase du client)</th><th>Budget</th></tr>
+  <tr><td>Transcription finale du dernier segment</td><td class="n">300 ms</td></tr>
+  <tr><td>Détection de fin de tour (silence)</td><td class="n">700 ms</td></tr>
+  <tr><td>Extraction date + recherche (Chroma)</td><td class="n">100 ms</td></tr>
+  <tr><td>Génération LLM sur GPU (≤ 80 jetons, affichage progressif)</td><td class="n">1 200 ms</td></tr>
+  <tr><td>Garde-fous + envoi à l'écran</td><td class="n">200 ms</td></tr>
+  <tr class="total"><td>Suggestion complète (articles visibles vers 1,1 s)</td><td class="n">≤ 2,5 s</td></tr>
+</table>
+</div>
+</div>
+<p><em>Justification.</em> Au-delà de 2 à 3 s de silence au téléphone, le conseiller a déjà répondu ou fait patienter : une suggestion tardive ne sert plus. Le poste le plus lourd est le silence de fin de tour ; le raccourcir ferait déclencher sur des pauses en milieu de phrase. <em>Mesure réelle de la partie A : environ 10 s par réponse</em> (qwen2.5 7B sur un poste sans GPU) : un serveur GPU est un prérequis. À défaut, mode dégradé : n'afficher que les articles (≈ 1 s).</p>
+
+<h2>2. Ce que le copilote ne doit jamais faire, et comment l'en empêcher</h2>
+<table>
+  <tr><th style="width:36%">Jamais</th><th>Comment</th></tr>
+  <tr><td>Parler au client ou lui transmettre quoi que ce soit</td><td><em>Par construction</em> : aucune sortie vers le client (ni synthèse vocale, ni message). La suggestion n'existe que sur l'écran du conseiller.</td></tr>
+  <tr><td>Affirmer une garantie absente des documents</td><td>Garde-fous de la partie A : source obligatoire, liste fermée de références imposée au modèle, statut « non couvert » au texte fixe écrit par le code, montants absents des articles signalés. Banc d'évaluation rejoué avant chaque mise à jour : zéro garantie inventée exigée.</td></tr>
+  <tr><td>Décider ou agir à la place du conseiller (valider un remboursement, modifier un contrat)</td><td>Accès au SI <em>en lecture seule</em> : le copilote ne peut que suggérer. La suggestion est formulée comme une aide à vérifier, pas comme un texte à lire au client.</td></tr>
+  <tr><td>Utiliser les données de santé à d'autres fins (vente, profilage)</td><td>Interdit par l'article 13 des CG. Pas de stockage de l'audio ; transcriptions effacées en fin d'appel, sauf un échantillon d'audit pseudonymisé ; journal des accès.</td></tr>
+  <tr><td>Donner un avis médical ou juridique hors contrat</td><td>Hors des documents, donc statut « non couvert par les documents ».</td></tr>
+</table>
+
+<div class="deux">
+<div>
+<h2>3. Mesurer un gain réel pour les conseillers</h2>
+<ul>
+  <li><em>Avant le pilote</em> : le banc de la partie A, étendu à des questions réelles transcrites (avec le bruit de la transcription). Seuil d'entrée : 0 garantie inventée, ≥ 95 % de sources exactes.</li>
+  <li><em>Pilote contrôlé</em> de 4 à 6 semaines : deux groupes comparables de conseillers, avec et sans copilote, affectés par équipe.</li>
+  <li><em>Indicateur principal : l'exactitude du conseil</em>, sur un échantillon d'appels réécoutés par des experts avec une grille (réponse, article, texte en vigueur à la date).</li>
+  <li><em>Secondaires</em> : réclamations et rappels sur le même sujet à 7 jours ; durée de traitement, mises en attente, transferts vers un expert ; satisfaction client.</li>
+  <li><em>Usage</em> : suggestions consultées, bouton « utile / erronée », et part des suggestions erronées reprises par le conseiller (mesure du biais d'automatisation).</li>
+  <li>Le gain est réel si l'exactitude progresse <em>sans</em> allonger les appels : un gain de temps seul ne suffit pas.</li>
+</ul>
+</div>
+<div>
+<h2>4. Risques principaux et parades</h2>
+<ul>
+  <li><em>Erreur de transcription sur un chiffre ou une date</em> (« quinze » / « cinquante », « mars » / « mai ») : la suggestion affiche la question telle que comprise et la date retenue, chiffres et dates mis en évidence ; si la confiance de la transcription est basse, pas de montant, seulement les articles.</li>
+  <li><em>Biais d'automatisation</em> : le conseiller répète la suggestion sans la vérifier, erreurs comprises (la partie A en a encore une sur 20). Parade : statut et sources toujours visibles, texte de l'article à un clic, alertes sur les montants calculés, formation, audit régulier des suggestions erronées.</li>
+  <li><em>Confidentialité des données de santé</em> (RGPD) : modèles hébergés en interne ou chez un hébergeur certifié HDS, comme en partie A où tout tourne en local ; aucun envoi à un tiers ; information du client ; analyse d'impact (AIPD) avant déploiement.</li>
+</ul>
+</div>
+</div>
+
+<p class="pied">Les budgets de latence sont des objectifs à valider pendant le pilote. Document rédigé pour l'épreuve ; la Mutuelle Atlas et son contrat sont fictifs.</p>
+</body>
+</html>

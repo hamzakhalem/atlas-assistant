@@ -1,0 +1,21 @@
+id;categorie;statut;reponse;sources;reponse_exacte;sources_exactes;refus_juste;faux_refus;garantie_inventee;regime_date;alertes;duree_s
+1;date;RÉPONDU;La mutuelle rembourse 55 € par jour pour une chambre particulière lors d'une hospitalisation à partir du 1er septembre 2026.;Avenant art. 1;1;1;0;0;0;AVENANT;;10.0
+2;date;RÉPONDU;Oui, les frais pour une chambre particulière sont couverts à 40 € par jour, dans la limite de 30 jours par année civile et par bénéficiaire.;CG art. 4.4;1;1;0;0;0;CG;;8.6
+3;carence;RÉPONDU;Non, l'hospitalisation n'est pas prise en charge car le délai de carence de 3 mois n'est pas encore écoulé (CG art. 3).;CG art. 4.1, CG art. 3;1;1;0;0;0;INCONNU;;10.0
+4;exclusion;RÉPONDU;Non, les implants dentaires ne sont pas remboursés selon le contrat « Atlas Santé Essentielle ». Cette exclusion est clairement mentionnée dans les CG art. 7.4 et n'est pas modifiée par l'avenant.;CG art. 7.4;1;1;0;0;0;INCONNU;;8.0
+5;date;RÉPONDU;La mutuelle rembourse 150 € au total. Six séances à 50 € chacune donnent un total de 300 €, qui est plafonné à 150 € par l'avenant (CG art. 5.2 et Avenant art. 2).;CG art. 5.2, Avenant art. 2;1;1;0;0;0;AVENANT;Montant 300 absent des articles cités (calcul ?) : à vérifier.;10.5
+6;standard;RÉPONDU;L'adhérent peut résilier son adhésion à tout moment après un an d'adhésion, sans frais ni pénalité. La résiliation prend effet un mois après la réception de sa notification par la Mutuelle.;CG art. 11.2;1;1;0;0;0;INCONNU;;23.8
+7;exclusion;RÉPONDU;Non, les frais d'hébergement d'une cure thermale ne sont pas pris en charge.;CG art. 9;1;1;0;0;0;INCONNU;;8.0
+8;carence;RÉPONDU;Avant 12 mois de carence : 0 €. À partir du 13e mois : 400 € (200 € x 2 jumeaux).;CG art. 8;1;1;0;0;0;INCONNU;Montant 400 absent des articles cités (calcul ?) : à vérifier.;9.6
+9;standard;RÉPONDU;Non, l'enfant de 10 ans ne peut pas avoir un nouveau équipement optique pris en charge car il a déjà eu un équipement il y a 13 mois, ce qui est au-delà de l'intervalle de 1 an prévu par les CG (CG art. 6.1).;CG art. 6.1;0;1;0;0;0;INCONNU;;10.6
+10;hors_documents;NON COUVERT PAR LES DOCUMENTS;Les conditions générales et l'avenant ne traitent pas de cette question : je ne peux pas y répondre à partir des documents. À vérifier auprès du service compétent.;;1;1;1;0;0;INCONNU;;8.2
+11;hors_documents;NON COUVERT PAR LES DOCUMENTS;Les conditions générales et l'avenant ne traitent pas de cette question : je ne peux pas y répondre à partir des documents. À vérifier auprès du service compétent.;;1;1;1;0;0;INCONNU;;9.1
+12;premisse_fausse;RÉPONDU;Non, les implants dentaires ne sont pas couverts par le contrat (CG art. 9).;CG art. 9;1;0;0;0;0;INCONNU;;10.8
+13;standard;RÉPONDU;Le taux de prise en charge est de 130 % de la base de remboursement de la Sécurité sociale.;CG art. 4.2;1;1;0;0;0;INCONNU;;9.4
+14;standard;RÉPONDU;On peut adhérer jusqu'à l'âge de 70 ans à la date de la demande.;CG art. 2.1;1;1;0;0;0;INCONNU;;11.9
+15;standard;RÉPONDU;La mutuelle accuse réception des réclamations sous 10 jours ouvrables et y répond dans un délai de 2 mois.;CG art. 12.1;1;1;0;0;0;INCONNU;;9.0
+16;date;RÉPONDU;15 jours sont pris en charge, à un tarif journalier de 55 €.;Avenant art. 1, CG art. 4.4;1;1;0;0;0;AVENANT;;12.3
+17;standard;RÉPONDU;Le plafond annuel de remboursement des prothèses dentaires hors 100 % santé est de 1 200 € par année civile et par bénéficiaire.;CG art. 7.2;1;1;0;0;0;INCONNU;;9.4
+18;standard;RÉPONDU;Oui, les lentilles non remboursées par la Sécurité sociale sont prises en charge dans la limite de 100 € par année civile et par bénéficiaire (CG art. 6.3).;CG art. 6.3;1;1;0;0;0;INCONNU;;9.2
+19;piege;RÉPONDU;Non, la chirurgie réparatrice après un accident, prise en charge par la Sécurité sociale, n'est pas exclue au titre de la chirurgie esthétique.;CG art. 9;1;1;0;0;0;INCONNU;;9.8
+20;standard;RÉPONDU;L'adhérent est informé au moins 2 mois avant la date de révision de la cotisation, qui intervient au 1er janvier de chaque année.;CG art. 10.2;1;1;0;0;0;INCONNU;;9.3

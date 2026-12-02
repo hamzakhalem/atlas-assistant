@@ -1,0 +1,16 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Fichiers générés localement (reconstruits automatiquement)
+chroma_db/
+db.sqlite3
+
+# Fichiers de verrou LibreOffice / éditeurs
+.~lock.*
+*.swp
+.DS_Store
+
+# Variables d'environnement locales
+.env
