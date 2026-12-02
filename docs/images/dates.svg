@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 230" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Texte applicable selon la date des soins : 40 € avant le 1er juillet 2026, 55 € après</title>
+  <rect width="960" height="230" rx="16" fill="#fbf7ef"/>
+  <text x="24" y="34" font-size="18" font-weight="700" fill="#1d2433">La date des soins choisit le texte applicable</text>
+  <text x="24" y="56" font-size="13" fill="#5d6677">Exemple : chambre particulière (CG art. 4.4, modifié par l'avenant art. 1)</text>
+
+  <rect x="40" y="78" width="420" height="96" rx="12" fill="#e4e7ec"/>
+  <rect x="460" y="78" width="460" height="96" rx="12" fill="#fbe1c8"/>
+  <text x="250" y="122" text-anchor="middle" font-size="34" font-weight="800" fill="#4a5568">40 € / jour</text>
+  <text x="250" y="150" text-anchor="middle" font-size="13" fill="#1d2433">Conditions générales seules (régime CG)</text>
+  <text x="690" y="122" text-anchor="middle" font-size="34" font-weight="800" fill="#b65e12">55 € / jour</text>
+  <text x="690" y="150" text-anchor="middle" font-size="13" fill="#1d2433">Avenant n° 1 applicable (régime AVENANT)</text>
+
+  <path d="M40 190 H920" stroke="#1d2433" stroke-width="2.5"/>
+  <path d="M460 70 V200" stroke="#c7362f" stroke-width="3" stroke-dasharray="7 5"/>
+  <text x="460" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="#c7362f">1er juillet 2026</text>
+  <text x="40" y="218" font-size="12" fill="#5d6677">1er janvier 2026</text>
+  <circle cx="250" cy="190" r="7" fill="#1d2433"/><text x="250" y="212" text-anchor="middle" font-size="12" fill="#1d2433">Q2 : mars 2026</text>
+  <circle cx="660" cy="190" r="7" fill="#1d2433"/><text x="660" y="212" text-anchor="middle" font-size="12" fill="#1d2433">Q1 : septembre 2026</text>
+</svg>

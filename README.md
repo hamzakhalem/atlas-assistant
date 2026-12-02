@@ -9,6 +9,12 @@ la date des soins.
 Tout tourne en local : modèles servis par Ollama, aucune clé d'API, aucune
 donnée envoyée à l'extérieur.
 
+![Interface : une réponse sourcée datée (avenant applicable en octobre 2026) et un refus « non couvert » pour une question hors documents](docs/images/reponses.jpg)
+
+*Question 16 : soins en octobre 2026, donc l'avenant s'applique (55 € par jour) ;
+la source est dépliée pour lire le texte de l'article. Question 10 : aucun
+article ne traite du rapatriement, l'assistant le dit au lieu d'inventer.*
+
 ## En bref
 
 - **Fiable avant d'être ambitieux.** Le modèle rédige ; tout ce qui peut être
@@ -58,6 +64,8 @@ retenue, les alertes et le raisonnement du modèle. L'interface appelle
 l'API JSON `POST /api/question` (`{"question": "..."}`), celle que le
 copilote de la partie B utiliserait.
 
+![Page d'accueil de l'interface avec les questions d'évaluation proposées en suggestions](docs/images/accueil.jpg)
+
 En ligne de commande :
 
 ```powershell
@@ -94,6 +102,8 @@ Réglages facultatifs (variables d'environnement) : `OLLAMA_URL`
 
 ## Résultats du banc
 
+![Résultats du banc : 19/20 réponses exactes, 19/20 sources exactes, 2/2 refus justes, 0 garantie inventée](docs/images/resultats.svg)
+
 | Indicateur | Résultat |
 |---|---|
 | Réponses exactes | 19/20 (95 %) |
@@ -108,6 +118,8 @@ question 9 (optique) est fausse et la question 12 (prémisse fausse) est
 incomplète. Détail dans `evaluation/analyse_erreurs.md`.
 
 ## Fonctionnement
+
+![Chaîne de traitement : date des soins, recherche, préparation, rédaction par le modèle, garde-fous, réponse sourcée](docs/images/fonctionnement.svg)
 
 ```
 question
@@ -126,6 +138,8 @@ question
 
 Principe : **le modèle rédige, le code décide de tout ce qui peut l'être par
 une règle** (date, texte en vigueur, sources autorisées, refus).
+
+![La date des soins choisit le texte applicable : 40 € par jour avant le 1er juillet 2026, 55 € après](docs/images/dates.svg)
 
 | Fichier | Rôle |
 |---|---|

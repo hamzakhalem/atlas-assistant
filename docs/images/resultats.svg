@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Résultats du banc d'évaluation sur 20 questions</title>
+  <rect width="960" height="250" rx="16" fill="#fbf7ef"/>
+  <text x="24" y="34" font-size="18" font-weight="700" fill="#1d2433">Banc d'évaluation : 20 questions</text>
+  <text x="24" y="56" font-size="13" fill="#5d6677">qwen2.5 (génération) · all-minilm (plongements) · poste sans GPU</text>
+
+  <g font-size="14" fill="#1d2433">
+    <text x="24" y="98">Réponses exactes</text>
+    <rect x="250" y="82" width="560" height="24" rx="6" fill="#e4e7ec"/>
+    <rect x="250" y="82" width="532" height="24" rx="6" fill="#1b8a5a"/>
+    <text x="826" y="99" font-weight="700">19/20 · 95 %</text>
+
+    <text x="24" y="138">Sources exactes</text>
+    <rect x="250" y="122" width="560" height="24" rx="6" fill="#e4e7ec"/>
+    <rect x="250" y="122" width="532" height="24" rx="6" fill="#0e8a8a"/>
+    <text x="826" y="139" font-weight="700">19/20 · 95 %</text>
+
+    <text x="24" y="178">Refus justes (hors documents)</text>
+    <rect x="250" y="162" width="560" height="24" rx="6" fill="#2563c9"/>
+    <text x="826" y="179" font-weight="700">2/2 · 100 %</text>
+  </g>
+
+  <g transform="translate(24 202)">
+    <rect width="270" height="34" rx="17" fill="#ffffff" stroke="#c7362f" stroke-width="2"/>
+    <text x="135" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#c7362f">0 garantie inventée</text>
+    <rect x="290" width="200" height="34" rx="17" fill="#ffffff" stroke="#4a5568" stroke-width="2"/>
+    <text x="390" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#4a5568">0 faux refus</text>
+    <rect x="510" width="250" height="34" rx="17" fill="#ffffff" stroke="#6a4bc4" stroke-width="2"/>
+    <text x="635" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#6a4bc4">10,4 s par question</text>
+  </g>
+</svg>
